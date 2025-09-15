@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Calendar App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>Multi-Calendar App</h1>
+            <div class="header-controls">
+                <button id="addCalendarBtn" class="btn btn-primary">Add Calendar</button>
+                <button id="addEventBtn" class="btn btn-secondary">Add Event</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>My Calendars</h3>
+                <div id="calendarList" class="calendar-list">
+                    <!-- Calendar list will be populated by JavaScript -->
+                </div>
+            </aside>
+
+            <main class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="nav-btn">&lt;</button>
+                    <h2 id="currentMonth">January 2024</h2>
+                    <button id="nextMonth" class="nav-btn">&gt;</button>
+                    <button id="todayBtn" class="btn btn-today">Today</button>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar grid will be populated by JavaScript -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for adding calendars -->
+    <div id="calendarModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add New Calendar</h3>
+            <form id="calendarForm">
+                <input type="text" id="calendarName" placeholder="Calendar Name" required>
+                <input type="color" id="calendarColor" value="#3498db">
+                <button type="submit" class="btn btn-primary">Create Calendar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding events -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add New Event</h3>
+            <form id="eventForm">
+                <input type="text" id="eventTitle" placeholder="Event Title" required>
+                <input type="date" id="eventDate" required>
+                <input type="time" id="eventTime">
+                <select id="eventCalendar" required>
+                    <option value="">Select Calendar</option>
+                </select>
+                <textarea id="eventDescription" placeholder="Description (optional)"></textarea>
+                <button type="submit" class="btn btn-primary">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
